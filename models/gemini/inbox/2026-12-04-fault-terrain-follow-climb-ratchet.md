@@ -3,7 +3,7 @@ id: F-候选-2026-12-04-d
 title: 林下仿地正反馈爬升棘轮（GAP-0001 -7° 视场 × 8.5m 半径把树枝误判为地面）
 layer: L1 / L6 / L8
 status: 候选
-report_level: 离线通过
+report_level: 后端联通
 scope:
   airframe: fouruav (3-UAV sim)
   firmware: AirSim SimpleFlight (UE4.27) + WSL ROS1 Noetic (swarm_bridge M3)
@@ -19,6 +19,7 @@ evidence:
   sim:
     - live_run_fault: collision_report_20261204_191234.md & rosout.log — 310s 全程 0 碰撞但 SCAN 阶段 180s 飞了 62 个视点覆盖率仅 64.5%->64.9%；查日志发现 3 机从 t=60s 起棘轮爬升至 z=11~22m（对应真值地面仅 -5.2~+8.7m），而报告因用自估地面仍假装显示 AGL 0.85~2.02m
     - offline_regression: test_offline.py (test_m3_anti_ratchet_under_7deg_and_52deg_fov) — FOV=-52° max_err=0.27m AGL=[1.71,2.00]m；FOV=-7°(无hint) AGL=[2.00,2.72]m；FOV=-7°(+全局地形hint) max_err=0.21m AGL=[2.00,2.19]m
+    - live_run_verified_after_fix: trees_coverage_20261204_193913.csv & rosout.log — 重启 UE4 启用对称 -52~+52° 视场 + 防棘轮仿地后，全程 345s 保持 0 碰撞，三机高度随山坡贴地起伏(uav1:-2.7~+1.9m, uav2:-4.5~+1.5m, uav3:+1.2~+11.7m 后顺坡回 +1.4m)；三机联合均值 64.7% -> 82.8%(+18.1%)、中位数 58.3% -> 91.7%(+33.4%)、达标率 21.5%(35/163) -> 64.2%(88/137，含 46 棵 100% 闭环)、SCAN 180s 净拉升 +8.5%(+25 棵达标)、融合体素 479k -> 1.345M
   source:
     - knowledge/gap-ledger/GAP-0001-mid360-vertical-fov.md
     - knowledge/domains/KB_forest.md
