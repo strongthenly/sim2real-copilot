@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Run evals/cases against Claude / GPT / DeepSeek with the same knowledge.
+"""Run evals/cases against Claude / GPT / DeepSeek / Gemini with the same knowledge.
 
 Examples
   python evals/run_eval.py --space claude   --provider anthropic --model <MODEL_ID>
   python evals/run_eval.py --space gpt      --provider openai    --model <MODEL_ID>
   python evals/run_eval.py --space deepseek --provider deepseek  --model <MODEL_ID>
+  python evals/run_eval.py --space gemini   --provider gemini    --model <MODEL_ID>
   # knowledge ablation: same cases, no knowledge files in context
   python evals/run_eval.py --space deepseek --provider deepseek --model <MODEL_ID> --no-knowledge
   # check cases and prompt assembly without calling any API
   python evals/run_eval.py --space claude --dry-run
 
-API keys: ANTHROPIC_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY (put them in .env, never commit).
+API keys: ANTHROPIC_API_KEY / OPENAI_API_KEY / DEEPSEEK_API_KEY / GEMINI_API_KEY (put them in .env, never commit).
 """
 import argparse, datetime, json, os, pathlib, sys
 
@@ -52,6 +53,9 @@ def call(provider, model, system, user):
     from openai import OpenAI
     if provider == "deepseek":
         client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
+    elif provider == "gemini":
+        client = OpenAI(api_key=os.environ["GEMINI_API_KEY"],
+                        base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
     else:
         client = OpenAI()
     r = client.chat.completions.create(
@@ -69,8 +73,8 @@ def grade(case, answer):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--space", required=True, choices=["claude", "gpt", "deepseek"])
-    ap.add_argument("--provider", choices=["anthropic", "openai", "deepseek"])
+    ap.add_argument("--space", required=True, choices=["claude", "gpt", "deepseek", "gemini"])
+    ap.add_argument("--provider", choices=["anthropic", "openai", "deepseek", "gemini"])
     ap.add_argument("--model")
     ap.add_argument("--cases", default="*.yaml")
     ap.add_argument("--no-knowledge", action="store_true")

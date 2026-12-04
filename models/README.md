@@ -6,7 +6,7 @@
 knowledge/            ← 唯一事实源，所有模型共用
 models/
   core_prompt.md      ← 所有模型共用的角色与纪律
-  claude/  gpt/  deepseek/
+  claude/  gpt/  deepseek/  gemini/
     adapter.md        ← 该模型专属的补充指令（只写"这个模型需要额外提醒的事"）
     notes.md          ← 观察到的该模型行为特点：擅长什么、常犯什么错
     inbox/            ← 该模型从 trajectory 中提炼的【候选】知识，待审核

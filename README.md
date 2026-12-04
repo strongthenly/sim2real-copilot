@@ -9,7 +9,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Knowledge](https://img.shields.io/badge/knowledge-12%20domains-blue)
 ![Evals](https://img.shields.io/badge/evals-11%20seed%20cases-orange)
-![Models](https://img.shields.io/badge/models-Claude%20%7C%20GPT%20%7C%20DeepSeek-purple)
+![Models](https://img.shields.io/badge/models-Claude%20%7C%20GPT%20%7C%20DeepSeek%20%7C%20Gemini-purple)
 
 [快速开始](#-快速开始) · [知识地图](#-知识地图) · [核心闭环](#-核心闭环) · [贡献知识](#-贡献知识) · [English](#english)
 
@@ -24,7 +24,7 @@
 sim2real-copilot 把这些知识整理成**任何大模型都能使用的知识库**，并配套：
 
 - 🧠 **专用知识库**：唯一事实源，带来源、适用范围和状态管理
-- 🤖 **多模型空间**：Claude / GPT / DeepSeek 共用同一份知识，各自保留适配层与观察记录
+- 🤖 **多模型空间**：Claude / GPT / DeepSeek / Gemini 共用同一份知识，各自保留适配层与观察记录
 - 📏 **评测体系**：跨模型对比 + 知识消融，用数据证明知识有没有用
 - 🔁 **轨迹闭环**：从日常工作中自动提炼候选知识和新的评测用例
 
@@ -58,7 +58,8 @@ sim2real-copilot/
 │   ├── core_prompt.md           共用的角色、纪律与安全边界
 │   ├── claude/                  adapter.md · notes.md · inbox/ · eval-results/
 │   ├── gpt/
-│   └── deepseek/
+│   ├── deepseek/
+│   └── gemini/
 ├── evals/                     📏 评测
 │   ├── cases/                   用例（YAML）
 │   ├── candidates/              从轨迹生成的候选用例
@@ -67,7 +68,8 @@ sim2real-copilot/
 ├── tools/                     🛠 脱敏 · 泄露检查 · 轨迹挖掘
 ├── docs/architecture.md       架构说明
 ├── CLAUDE.md                  Claude Code 入口
-└── AGENTS.md                  GPT / Codex 等工具入口
+├── AGENTS.md                  GPT / Codex 等工具入口
+└── GEMINI.md                  Gemini / Antigravity 入口
 ```
 
 ## 🗺 知识地图
@@ -103,6 +105,7 @@ sim2real-copilot/
 |---|---|
 | **Claude Code** | 在仓库根目录启动，自动读取 [`CLAUDE.md`](CLAUDE.md) |
 | **Codex 等** | 自动读取 [`AGENTS.md`](AGENTS.md) |
+| **Gemini / Antigravity** | 自动或按需读取 [`GEMINI.md`](GEMINI.md) |
 | **API / 其他工具** | 将 [`models/core_prompt.md`](models/core_prompt.md) 与 `models/<模型>/adapter.md` 拼接为 system prompt |
 
 ### 运行评测
@@ -123,7 +126,7 @@ python evals/run_eval.py --space deepseek --provider deepseek --model <MODEL_ID>
 python evals/run_eval.py --space deepseek --provider deepseek --model <MODEL_ID> --no-knowledge
 ```
 
-`--provider` 可选 `anthropic`、`openai`、`deepseek`；`--space` 决定使用哪个模型空间的 adapter，以及成绩写入哪里。
+`--provider` 可选 `anthropic`、`openai`、`deepseek`、`gemini`；`--space` 决定使用哪个模型空间的 adapter，以及成绩写入哪里。
 
 ## 🔁 核心闭环
 
