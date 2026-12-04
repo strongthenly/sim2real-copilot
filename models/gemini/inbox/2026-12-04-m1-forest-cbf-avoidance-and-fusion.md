@@ -3,11 +3,11 @@ id: F-候选-2026-12-04-b
 title: 多机穿林实时 LiDAR CBF 避障的“扇区楔形锁死”与林间净空口径（M1）
 layer: L1 / L8 / L10
 status: 候选
-report_level: 离线通过
+report_level: 后端联通
 scope: {airframe: fouruav (3-UAV sim), stack: ROS1 swarm_bridge (swarm_safety_core + swarm_safe_controller + swarm_global_mapper)}
 evidence:
   - offline: ~/swarm_ws make test（18 棵密林树干 26.5 m 穿越 + 二阶滞后仿真：min_trunk_clear=0.748m, min_uav_dist=2.365m, recovery_shape=0.061m, recovery_track=0.159m）
-  - offline: VoxelFusionMap + binary PCD 导出单测通过
+  - live: 2026-12-04 m1_run_20261204_174010.csv + rosout.log（20 m 穿林 new_collisions=0，obs_active=40.8%，min_uav_dist=2.924m，min_obs_dist=0.450m；global_map_20261204_174051.pcd 融合 290,660 体素，多机重合 55.6%）
 eval_case:
 ---
 
